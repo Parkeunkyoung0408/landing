@@ -52,7 +52,9 @@
       /* Hero: the app screen in a phone frame */
       .landing-copy .guri-stage { max-width: 20rem; margin: auto; }
       .landing-copy .phone-frame { border: 10px solid #1f2a22; border-radius: 2.6rem; overflow: hidden; background: #fff; box-shadow: 0 1.5rem 3.5rem #1b542c2e; }
-      .landing-copy .phone-frame video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1298; object-fit: cover; }
+      /* The real app (390x844 layout) scaled down to fit the frame; view-only, controlled by the buttons below. */
+      .landing-copy .phone-screen { position: relative; aspect-ratio: 390 / 844; overflow: hidden; background: #fff url(./images/guri-eat.jpg) top / 100% auto no-repeat; }
+      .landing-copy .phone-screen iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--app-scale, 1)); pointer-events: none; }
       .landing-copy .guri-caption { margin: 1rem 0 .75rem; text-align: center; font-weight: 700; color: #1b542c; }
       .landing-copy .guri-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: .5rem; }
       .landing-copy .guri-tabs button { min-height: 2.75rem; border: 1px solid #cfdccf; border-radius: 999px; background: #fff; color: #25332a; font-weight: 700; }
@@ -127,10 +129,9 @@
             <div class="col-lg-6">
               <div class="guri-stage">
                 <div class="phone-frame">
-                  <video id="guri-video" autoplay muted loop playsinline preload="auto" poster="./images/guri-eat.jpg" aria-label="날지켜방 앱에서 밥을 먹는 구리">
-                    <source src="./images/guri-eat.webm" type='video/webm; codecs="vp9"'>
-                    <source src="./images/guri-eat.mp4" type="video/mp4">
-                  </video>
+                  <div class="phone-screen" id="phone-screen">
+                    <iframe id="guri-app" src="https://healthme-nu.vercel.app/" title="날지켜방 앱 화면 미리보기" tabindex="-1" loading="eager"></iframe>
+                  </div>
                 </div>
                 <p class="guri-caption" id="guri-caption" aria-live="polite">한 끼 기록하면, 구리도 냠냠</p>
                 <div class="guri-tabs" role="group" aria-label="구리 동작 보기">
@@ -213,7 +214,7 @@
         </div>
       </section>
 
-      <section class="container pb-5" id="try" aria-labelledby="try-title">
+      <section class="container py-5" id="try" aria-labelledby="try-title">
         <div class="cta-box text-center">
           <h2 class="section-title mb-3" id="try-title">오늘 한 끼부터 남겨볼까요?</h2>
           <p class="mb-4">구리가 방에서 기다리고 있어요.</p>
@@ -228,39 +229,42 @@
       </footer>
     </main>
     <script>
-      // Hero: switch Goory's motion clip; respects reduced-motion and offers pause.
+      // Hero: the live app in a phone frame. Buttons switch Goory's motion in the app via postMessage.
       (() => {
-        const video = document.getElementById('guri-video');
+        const appUrl = location.hostname === '127.0.0.1' ? 'http://127.0.0.1:5173/' : 'https://healthme-nu.vercel.app/';
+        const frame = document.getElementById('guri-app');
+        const screen = document.getElementById('phone-screen');
         const pause = document.getElementById('guri-pause');
         const caption = document.getElementById('guri-caption');
-        const clips = {
-          eat: ['날지켜방 앱에서 밥을 먹는 구리', '한 끼 기록하면, 구리도 냠냠'],
-          exercise: ['날지켜방 앱에서 운동하는 구리', '운동을 기록하면, 구리도 영차'],
-          sleep: ['날지켜방 앱에서 잠든 구리', '잠을 기록하면, 구리도 쿨쿨'],
+        const modes = {
+          eat: ['식사', '한 끼 기록하면, 구리도 냠냠'],
+          exercise: ['운동', '운동을 기록하면, 구리도 영차'],
+          sleep: ['수면', '잠을 기록하면, 구리도 쿨쿨'],
         };
+        if (frame.src !== appUrl) frame.src = appUrl;
+        const send = (message) => frame.contentWindow?.postMessage(message, new URL(appUrl).origin);
+        new ResizeObserver(() => screen.style.setProperty('--app-scale', screen.clientWidth / 390)).observe(screen);
+        let mode = 'eat';
         let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const sync = () => {
+        const syncPause = () => {
           pause.textContent = paused ? '▶' : '❚❚';
-          pause.setAttribute('aria-label', paused ? '영상 재생' : '영상 일시 정지');
-          if (paused) video.pause(); else video.play().catch(() => {});
+          pause.setAttribute('aria-label', paused ? '구리 움직임 재생' : '구리 움직임 일시 정지');
+          send({ type: 'goory:motion', paused });
         };
-        pause.onclick = () => { paused = !paused; sync(); };
+        frame.addEventListener('load', () => {
+          // The app needs a moment to mount its 3D room before it accepts commands.
+          setTimeout(() => { send({ type: 'goory:mode', mode: modes[mode][0] }); syncPause(); }, 1500);
+        });
+        pause.onclick = () => { paused = !paused; syncPause(); };
         document.querySelectorAll('[data-motion]').forEach((button) => {
           button.onclick = () => {
-            const name = button.dataset.motion;
+            mode = button.dataset.motion;
             document.querySelectorAll('[data-motion]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-            video.poster = `./images/guri-${name}.jpg`;
-            const [webm, mp4] = video.querySelectorAll('source');
-            webm.src = `./images/guri-${name}.webm`;
-            mp4.src = `./images/guri-${name}.mp4`;
-            video.setAttribute('aria-label', clips[name][0]);
-            caption.textContent = clips[name][1];
-            video.load();
-            sync();
+            caption.textContent = modes[mode][1];
+            send({ type: 'goory:mode', mode: modes[mode][0] });
           };
         });
-        if (paused) video.removeAttribute('autoplay');
-        sync();
+        syncPause();
       })();
     </script>
 
