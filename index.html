@@ -9,7 +9,9 @@
       gtag('js', new Date());
       gtag('config', 'G-HHHJ80NRH1', {
         allow_google_signals: false,
-        allow_ad_personalization_signals: false
+        allow_ad_personalization_signals: false,
+        // Same visitor across the landing and the app (healthme-nu.vercel.app).
+        linker: { domains: ['parkeunkyoung0408.github.io', 'healthme-nu.vercel.app'] }
       });
       document.addEventListener('click', function(event) {
         const link = event.target.closest('a[data-analytics-cta]');
@@ -123,7 +125,7 @@
               <p class="hero-description mb-4">밥을 먹었다고 남기면 구리도 밥을 먹고,
                 운동을 남기면 구리도 함께 움직여요.
                 오늘 하루를 구리와 같이 채워보세요.</p>
-              <a data-analytics-cta="hero" class="btn btn-primary btn-lg px-4" href="https://healthme-nu.vercel.app/" target="_blank" rel="noopener noreferrer">구리방 들어가기<span class="visually-hidden"> (새 탭)</span></a>
+              <a data-analytics-cta="hero" class="btn btn-primary btn-lg px-4" href="https://healthme-nu.vercel.app/">구리방 들어가기</a>
               <p class="note mt-3 mb-0">가입 없이 바로 시작해요.</p>
             </div>
             <div class="col-lg-6">
@@ -218,7 +220,7 @@
         <div class="cta-box text-center">
           <h2 class="section-title mb-3" id="try-title">오늘 한 끼부터 남겨볼까요?</h2>
           <p class="mb-4">구리가 방에서 기다리고 있어요.</p>
-          <a data-analytics-cta="bottom" class="btn btn-primary btn-lg px-4" href="https://healthme-nu.vercel.app/" target="_blank" rel="noopener noreferrer">구리방 들어가기<span class="visually-hidden"> (새 탭)</span></a>
+          <a data-analytics-cta="bottom" class="btn btn-primary btn-lg px-4" href="https://healthme-nu.vercel.app/">구리방 들어가기</a>
           <p class="note mt-3 mb-0">가입 없이 바로 시작해요.</p>
         </div>
       </section>
