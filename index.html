@@ -25,25 +25,24 @@
       .landing-copy .note { font-size: .875rem; color: #536357; }
       .landing-copy .soft-section { background: #f3f7f0; }
       .landing-copy .step-title { font-size: 1.3rem; font-weight: 700; color: #1b542c; }
-      .landing-copy .step-sub { font-weight: 700; color: #25332a; margin-bottom: .25rem; }
-      .landing-copy .step-img { width: 100%; height: auto; max-width: 18rem; border-radius: 1.25rem; margin-bottom: 1.25rem; }
       .landing-copy .facts { list-style: none; padding: 0; display: grid; gap: .75rem; }
       .landing-copy .facts li { padding: 1rem 1.25rem; background: #fff; border: 1px solid #dce6dd; border-radius: 1rem; }
       .landing-copy .cta-box { border-radius: 1.5rem; background: #f0f6ed; padding: 3rem 1.5rem; }
       .landing-copy a:focus-visible, .landing-copy button:focus-visible { outline: 3px solid #55814a; outline-offset: 4px; }
-      /* Hero: Goory motion player */
-      .landing-copy .guri-stage { max-width: 30rem; margin: auto; }
-      .landing-copy .guri-frame { position: relative; border-radius: 1.75rem; overflow: hidden; background: #f3efe6; box-shadow: 0 1.25rem 3rem #1b542c1f; }
-      .landing-copy .guri-frame video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 604; object-fit: cover; }
-      .landing-copy .guri-pause { position: absolute; right: .75rem; bottom: .75rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: #ffffffd9; color: #1b542c; font-size: .9rem; font-weight: 700; }
+      /* Hero: the app screen in a phone frame */
+      .landing-copy .guri-stage { max-width: 20rem; margin: auto; }
+      .landing-copy .phone-frame { border: 10px solid #1f2a22; border-radius: 2.6rem; overflow: hidden; background: #fff; box-shadow: 0 1.5rem 3.5rem #1b542c2e; }
+      .landing-copy .phone-frame video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1298; object-fit: cover; }
       .landing-copy .guri-caption { margin: 1rem 0 .75rem; text-align: center; font-weight: 700; color: #1b542c; }
-      .landing-copy .guri-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-      .landing-copy .guri-tabs button { min-height: 3rem; border: 1px solid #cfdccf; border-radius: 999px; background: #fff; color: #25332a; font-weight: 700; }
+      .landing-copy .guri-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: .5rem; }
+      .landing-copy .guri-tabs button { min-height: 2.75rem; border: 1px solid #cfdccf; border-radius: 999px; background: #fff; color: #25332a; font-weight: 700; }
       .landing-copy .guri-tabs button[aria-pressed="true"] { background: #1b542c; border-color: #1b542c; color: #fff; }
+      .landing-copy .guri-tabs .guri-pause { width: 2.75rem; padding: 0; color: #1b542c; font-size: .8rem; }
       @media(max-width: 991px) {
         .landing-copy .hero-description { margin-inline: auto; }
         .landing-copy .masthead { padding: 2.5rem 0 3rem; margin-bottom: 0; }
       }
+      @media(prefers-reduced-motion: reduce) { .landing-copy .habit-video { display: none; } }
     </style>
   </head>
   <body id="top">
@@ -107,18 +106,18 @@
             </div>
             <div class="col-lg-6">
               <div class="guri-stage">
-                <div class="guri-frame">
-                  <video id="guri-video" autoplay muted loop playsinline preload="auto" poster="./images/guri-eat.jpg" aria-label="밥을 먹는 구리">
+                <div class="phone-frame">
+                  <video id="guri-video" autoplay muted loop playsinline preload="auto" poster="./images/guri-eat.jpg" aria-label="날지켜방 앱에서 밥을 먹는 구리">
                     <source src="./images/guri-eat.webm" type='video/webm; codecs="vp9"'>
                     <source src="./images/guri-eat.mp4" type="video/mp4">
                   </video>
-                  <button type="button" class="guri-pause" id="guri-pause" aria-label="영상 일시 정지">❚❚</button>
                 </div>
                 <p class="guri-caption" id="guri-caption" aria-live="polite">한 끼 기록하면, 구리도 냠냠</p>
                 <div class="guri-tabs" role="group" aria-label="구리 동작 보기">
                   <button type="button" data-motion="eat" aria-pressed="true">식사</button>
                   <button type="button" data-motion="exercise" aria-pressed="false">운동</button>
                   <button type="button" data-motion="sleep" aria-pressed="false">수면</button>
+                  <button type="button" class="guri-pause" id="guri-pause" aria-label="영상 일시 정지">❚❚</button>
                 </div>
               </div>
             </div>
@@ -128,25 +127,22 @@
 
       <section class="container copy-section text-center" id="how" aria-labelledby="how-title">
         <p class="eyebrow">사용 방법</p>
-        <h2 class="section-title mb-5" id="how-title">딱 이것만 남기면 돼요</h2>
-        <div class="row g-5">
+        <h2 class="section-title mb-5" id="how-title">기록은 짧게,<br>세 단계면 충분해요</h2>
+        <div class="row g-4">
           <div class="col-lg-4">
-            <img class="step-img" src="./images/guri-eat.jpg" width="720" height="604" alt="밥을 먹는 구리" loading="lazy">
-            <h3 class="step-title">식사</h3>
-            <p class="step-sub">무엇을 먹었는지</p>
-            <p>끼니를 고르고 먹은 음식을 적어요.<br>칼로리는 알고 싶은 날에만 적어도 돼요.</p>
+            <video class="habit-video guri-video" autoplay muted loop playsinline aria-hidden="true"><source src="./images/guri-eating-web.webm" type="video/webm"></video>
+            <h3 class="step-title">1. 구리방에서 고르기</h3>
+            <p>식사·운동·수면 중 하나를 누르면<br>구리가 바로 그 동작을 시작해요.</p>
           </div>
           <div class="col-lg-4">
-            <img class="step-img" src="./images/guri-exercise.jpg" width="720" height="604" alt="운동하는 구리" loading="lazy">
-            <h3 class="step-title">운동</h3>
-            <p class="step-sub">얼마나 움직였는지</p>
-            <p>운동 종류와 시간을 고르면<br>소모 칼로리를 계산해서 보여줘요.</p>
+            <video class="habit-video" autoplay muted loop playsinline aria-hidden="true"><source src="./images/flower-transparent-v2.webm" type="video/webm"></video>
+            <h3 class="step-title">2. 짧게 남기기</h3>
+            <p>먹은 음식, 운동한 시간, 잠든 시각.<br>필요한 것만 적으면 끝이에요.<br>운동 칼로리와 수면 시간은 알아서 계산해요.</p>
           </div>
           <div class="col-lg-4">
-            <img class="step-img" src="./images/guri-sleep.jpg" width="720" height="604" alt="잠든 구리" loading="lazy">
-            <h3 class="step-title">수면</h3>
-            <p class="step-sub">언제 자고 일어났는지</p>
-            <p>잠든 시각과 일어난 시각만 넣으면<br>몇 시간 잤는지 알려줘요.</p>
+            <video class="habit-video" autoplay muted loop playsinline aria-hidden="true"><source src="./images/calendar-icon.webm" type="video/webm"></video>
+            <h3 class="step-title">3. 쌓인 기록 보기</h3>
+            <p>날짜별 기록과 이번 주 운동 시간,<br>평균 수면 시간을 한눈에 봐요.</p>
           </div>
         </div>
       </section>
@@ -169,7 +165,23 @@
         </div>
       </section>
 
-      <section class="container copy-section" aria-labelledby="facts-title">
+      <section class="container copy-section" aria-labelledby="small-title">
+        <div class="row g-5 align-items-center">
+          <div class="col-md-7">
+            <p class="eyebrow">작은 시작</p>
+            <h2 class="section-title mb-4" id="small-title">거창한 계획 없이도<br>괜찮아요</h2>
+            <p class="fs-5">오늘 한 끼, 짧은 산책, 잠들기 전의 시간.
+              이런 작은 순간을 남기는 것부터 시작해요.
+              매일 완벽하지 않아도, 구리와 함께 다시 이어가면 돼요.</p>
+          </div>
+          <div class="col-md-5">
+            <img src="./images/plan.png" width="1254" height="1254" alt="초록 산책길을 걷는 구리" class="img-fluid" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="soft-section" aria-labelledby="facts-title">
+        <div class="container copy-section">
         <p class="eyebrow text-center">시작하기 전에</p>
         <h2 class="section-title mb-4 text-center" id="facts-title">이것만 알아두세요</h2>
         <ul class="facts mx-auto" style="max-width:44rem">
@@ -178,6 +190,7 @@
           <li><b>지난 7일까지 기록할 수 있어요</b><br>깜빡한 날은 일주일 안에 채워주세요.</li>
           <li><b>칼로리는 참고용이에요</b><br>식사 칼로리는 직접 적는 선택 항목이고, 운동 칼로리는 종류·시간·체중으로 계산한 예상값이에요.</li>
         </ul>
+        </div>
       </section>
 
       <section class="container pb-5" id="try" aria-labelledby="try-title">
@@ -200,9 +213,9 @@
         const pause = document.getElementById('guri-pause');
         const caption = document.getElementById('guri-caption');
         const clips = {
-          eat: ['밥을 먹는 구리', '한 끼 기록하면, 구리도 냠냠'],
-          exercise: ['운동하는 구리', '운동을 기록하면, 구리도 영차'],
-          sleep: ['잠든 구리', '잠을 기록하면, 구리도 쿨쿨'],
+          eat: ['날지켜방 앱에서 밥을 먹는 구리', '한 끼 기록하면, 구리도 냠냠'],
+          exercise: ['날지켜방 앱에서 운동하는 구리', '운동을 기록하면, 구리도 영차'],
+          sleep: ['날지켜방 앱에서 잠든 구리', '잠을 기록하면, 구리도 쿨쿨'],
         };
         let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const sync = () => {
