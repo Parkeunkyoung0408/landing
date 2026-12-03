@@ -7,12 +7,12 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('set', 'linker', { domains: ['parkeunkyoung0408.github.io', 'healthme-nu.vercel.app'] });
       gtag('config', 'G-HHHJ80NRH1', {
         allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        // Same visitor across the landing and the app (healthme-nu.vercel.app).
-        linker: { domains: ['parkeunkyoung0408.github.io', 'healthme-nu.vercel.app'] }
+        allow_ad_personalization_signals: false
       });
+      gtag('event', 'landing_view', { send_to: 'G-HHHJ80NRH1' });
       document.addEventListener('click', function(event) {
         const link = event.target.closest('a[data-analytics-cta]');
         if (!link) return;
